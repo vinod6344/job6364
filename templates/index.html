@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Job Notification App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body class="app-root">
+    <header class="top-bar">
+      <div class="top-bar__app-name">Job Notification App</div>
+      <div class="top-bar__center">Step 1 / 4</div>
+      <span class="status-badge">Not Started</span>
+    </header>
+
+    <main class="app-main">
+      <div class="shell-container">
+        <section class="context-header">
+          <h1 class="context-header__title">Configure Job Notifications</h1>
+          <p class="context-header__subtitle">
+            Define the structure and behavior of notifications before you add any product-specific logic.
+          </p>
+        </section>
+
+        <section class="layout-row">
+          <div class="primary-workspace">
+            <section class="card">
+              <div class="card__header">
+                <h2 class="card__title">Notification Channels</h2>
+              </div>
+              <div class="card__body">
+                <div class="field-group">
+                  <label class="field-label" for="email-address">
+                    Default email for notifications
+                  </label>
+                  <input
+                    id="email-address"
+                    class="text-input"
+                    placeholder="name@company.com"
+                  />
+                  <p class="helper-text">
+                    This is where system notifications will be sent when enabled. You can
+                    change or disable specific rules later.
+                  </p>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="notes">
+                    Internal notes (optional)
+                  </label>
+                  <textarea
+                    id="notes"
+                    class="textarea-input"
+                    placeholder="Capture any constraints or expectations about notifications for this workspace."
+                  ></textarea>
+                </div>
+
+                <div class="btn-row">
+                  <button class="btn btn--primary" type="button">Continue</button>
+                  <button class="btn btn--secondary" type="button">Back</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card__header">
+                <h2 class="card__title">Empty State Example</h2>
+              </div>
+              <div class="card__body">
+                <p>
+                  No notification rules have been configured yet. When you add rules,
+                  they will appear here with a clear summary of what they do and when
+                  they run.
+                </p>
+                <p>
+                  Start by deciding which channels you trust for important updates, and
+                  how often you want candidates to hear from you.
+                </p>
+                <div class="btn-row">
+                  <button class="btn btn--primary" type="button">Create first rule</button>
+                  <button class="btn btn--secondary" type="button">Learn more</button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="secondary-panel">
+            <section>
+              <h3 class="secondary-panel__section-title">About This Step</h3>
+              <p class="secondary-panel__body">
+                Use this layout as the foundation for configuring each part of the Job
+                Notification App. The goal is a calm, predictable experience where every
+                element has a clear purpose.
+              </p>
+            </section>
+
+            <section class="prompt-box">
+              <div class="prompt-box__header">
+                <div class="prompt-box__label">Prompt</div>
+                <button class="btn btn--secondary" type="button">Copy</button>
+              </div>
+              <div class="prompt-box__content">
+                {{ prompt_example | e }}
+              </div>
+            </section>
+
+            <section>
+              <h3 class="secondary-panel__section-title">Design Notes</h3>
+              <p class="secondary-panel__body">
+                Keep changes within the established spacing, color, and typography
+                system. Avoid adding new visual treatments unless they serve a clear and
+                repeatable purpose across the product.
+              </p>
+            </section>
+          </aside>
+        </section>
+      </div>
+    </main>
+
+    <footer class="proof-footer">
+      <div class="proof-footer__inner">
+        <div class="proof-footer__label">Proof of Completion</div>
+        <div class="checklist">
+          <div class="checklist-item">
+            <div class="checklist-item__box"></div>
+            <span class="checklist-item__label">UI Built</span>
+          </div>
+          <div class="checklist-item">
+            <div class="checklist-item__box"></div>
+            <span class="checklist-item__label">Logic Working</span>
+          </div>
+          <div class="checklist-item">
+            <div class="checklist-item__box"></div>
+            <span class="checklist-item__label">Test Passed</span>
+          </div>
+          <div class="checklist-item">
+            <div class="checklist-item__box"></div>
+            <span class="checklist-item__label">Deployed</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
